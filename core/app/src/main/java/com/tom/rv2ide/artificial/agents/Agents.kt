@@ -144,7 +144,76 @@ class Agents(ctx: Context) {
     "local-model"
   )
   
-  val ai_agents = openai_models + claude_models + gemini_models + deepseek_models + grok_models + localllm_models
+  private val openrouter_models = arrayOf(
+    // ============ FREE MODELS (No cost!) ============
+    // Google Free
+    "google/gemma-2-9b-it:free",
+    "google/gemma-3-4b-it:free",
+    
+    // Meta Llama Free
+    "meta-llama/llama-3.2-3b-instruct:free",
+    "meta-llama/llama-3.2-1b-instruct:free",
+    "meta-llama/llama-3.1-8b-instruct:free",
+    
+    // Qwen Free (Chinese AI - very good for coding!)
+    "qwen/qwen-2.5-7b-instruct:free",
+    "qwen/qwen-2.5-coder-7b-instruct:free",
+    "qwen/qwen2.5-vl-3b-instruct:free",
+    
+    // Mistral Free
+    "mistralai/mistral-7b-instruct:free",
+    "mistralai/mistral-small-24b-instruct-2501:free",
+    
+    // DeepSeek Free (Great for coding!)
+    "deepseek/deepseek-r1-distill-qwen-7b:free",
+    "deepseek/deepseek-r1-distill-llama-8b:free",
+    
+    // Microsoft Free
+    "microsoft/phi-3-mini-128k-instruct:free",
+    "microsoft/phi-3-medium-128k-instruct:free",
+    
+    // Other Free Models
+    "huggingfaceh4/zephyr-7b-beta:free",
+    "openchat/openchat-7b:free",
+    "nousresearch/hermes-3-llama-3.1-405b:free",
+    
+    // ============ CHEAP MODELS (Very low cost) ============
+    // DeepSeek (Super cheap - $0.14/million tokens!)
+    "deepseek/deepseek-chat",
+    "deepseek/deepseek-r1",
+    
+    // Qwen (Alibaba - cheap and good)
+    "qwen/qwen-2.5-coder-32b-instruct",
+    "qwen/qwen-2.5-72b-instruct",
+    "qwen/qwq-32b",
+    
+    // GLM (Zhipu AI - Chinese)
+    "thudm/glm-4-9b-chat",
+    "thudm/glm-z1-32b",
+    
+    // Meta Llama (cheap)
+    "meta-llama/llama-3.3-70b-instruct",
+    "meta-llama/llama-3.1-8b-instruct",
+    
+    // Mistral (cheap)
+    "mistralai/codestral-latest",
+    "mistralai/mistral-small",
+    
+    // ============ PREMIUM MODELS (More expensive) ============
+    // Anthropic Claude
+    "anthropic/claude-sonnet-4",
+    "anthropic/claude-3.5-haiku",
+    
+    // OpenAI
+    "openai/gpt-4o-mini",
+    "openai/gpt-4o",
+    
+    // Google
+    "google/gemini-2.0-flash",
+    "google/gemini-2.5-pro-preview"
+  )
+  
+  val ai_agents = openai_models + claude_models + gemini_models + deepseek_models + grok_models + openrouter_models + localllm_models
   
   fun getModelsForProvider(providerId: String): Array<String> {
     return when(providerId) {
@@ -153,6 +222,7 @@ class Agents(ctx: Context) {
       "claude" -> claude_models
       "deepseek" -> deepseek_models
       "grok" -> grok_models
+      "openrouter" -> openrouter_models
       "localllm" -> localllm_models
       else -> gemini_models
     }
@@ -165,6 +235,7 @@ class Agents(ctx: Context) {
       modelName in claude_models -> "claude"
       modelName in deepseek_models -> "deepseek"
       modelName in grok_models -> "grok"
+      modelName in openrouter_models -> "openrouter"
       modelName in localllm_models -> "localllm"
       else -> null
     }
@@ -177,6 +248,7 @@ class Agents(ctx: Context) {
           name in claude_models -> "claude"
           name in deepseek_models -> "deepseek"
           name in grok_models -> "grok"
+          name in openrouter_models -> "openrouter"
           else -> sp.getString(PROVIDER_KEY, "gemini") ?: "gemini"
       }
       
@@ -194,6 +266,7 @@ class Agents(ctx: Context) {
       "claude" -> "claude-sonnet-4-20250514"
       "deepseek" -> "deepseek-chat"
       "grok" -> "grok-beta"
+      "openrouter" -> "qwen/qwen-2.5-coder-7b-instruct:free"
       else -> "gemini-2.5-pro"
     }
   }
