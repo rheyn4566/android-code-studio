@@ -144,6 +144,58 @@ class Agents(ctx: Context) {
     "local-model"
   )
   
+  // GLM (Zhipu AI / 智谱AI) - Chinese AI, has free tier
+  private val glm_models = arrayOf(
+    "glm-4-flash",      // FREE! Fast model
+    "glm-4-air",        // Cheap, good quality
+    "glm-4-airx",       // Fast inference
+    "glm-4-long",       // Long context
+    "glm-4-plus",       // Best quality
+    "glm-4",            // Standard
+    "glm-4v",           // Vision model
+    "codegeex-4"        // Coding specialized
+  )
+  
+  // SiliconFlow (硅基流动) - Chinese platform with many FREE models
+  private val siliconflow_models = arrayOf(
+    // ===== FREE MODELS =====
+    // Qwen (Alibaba) - FREE
+    "Qwen/Qwen2.5-Coder-7B-Instruct",    // Great for coding!
+    "Qwen/Qwen2.5-7B-Instruct",
+    "Qwen/Qwen2-7B-Instruct",
+    "Qwen/Qwen2-1.5B-Instruct",
+    
+    // DeepSeek - FREE  
+    "deepseek-ai/DeepSeek-V2.5",
+    "deepseek-ai/DeepSeek-Coder-V2-Instruct",
+    "deepseek-ai/deepseek-llm-67b-chat",
+    
+    // GLM (Zhipu) - FREE
+    "THUDM/glm-4-9b-chat",
+    "THUDM/chatglm3-6b",
+    
+    // Yi (01.AI) - FREE
+    "01-ai/Yi-1.5-9B-Chat-16K",
+    "01-ai/Yi-1.5-6B-Chat",
+    
+    // InternLM - FREE
+    "internlm/internlm2_5-7b-chat",
+    "internlm/internlm2_5-20b-chat",
+    
+    // Llama - FREE
+    "meta-llama/Meta-Llama-3.1-8B-Instruct",
+    "meta-llama/Meta-Llama-3-8B-Instruct",
+    
+    // Gemma - FREE
+    "google/gemma-2-9b-it",
+    
+    // ===== PAID MODELS (cheap) =====
+    "Qwen/Qwen2.5-72B-Instruct",
+    "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "deepseek-ai/DeepSeek-R1",
+    "Pro/Qwen/Qwen2.5-Coder-32B-Instruct"
+  )
+  
   private val openrouter_models = arrayOf(
     // ============ FREE MODELS (No cost!) ============
     // Google Free
@@ -213,7 +265,7 @@ class Agents(ctx: Context) {
     "google/gemini-2.5-pro-preview"
   )
   
-  val ai_agents = openai_models + claude_models + gemini_models + deepseek_models + grok_models + openrouter_models + localllm_models
+  val ai_agents = openai_models + claude_models + gemini_models + deepseek_models + grok_models + glm_models + siliconflow_models + openrouter_models + localllm_models
   
   fun getModelsForProvider(providerId: String): Array<String> {
     return when(providerId) {
@@ -222,6 +274,8 @@ class Agents(ctx: Context) {
       "claude" -> claude_models
       "deepseek" -> deepseek_models
       "grok" -> grok_models
+      "glm" -> glm_models
+      "siliconflow" -> siliconflow_models
       "openrouter" -> openrouter_models
       "localllm" -> localllm_models
       else -> gemini_models
@@ -235,6 +289,8 @@ class Agents(ctx: Context) {
       modelName in claude_models -> "claude"
       modelName in deepseek_models -> "deepseek"
       modelName in grok_models -> "grok"
+      modelName in glm_models -> "glm"
+      modelName in siliconflow_models -> "siliconflow"
       modelName in openrouter_models -> "openrouter"
       modelName in localllm_models -> "localllm"
       else -> null
@@ -248,6 +304,8 @@ class Agents(ctx: Context) {
           name in claude_models -> "claude"
           name in deepseek_models -> "deepseek"
           name in grok_models -> "grok"
+          name in glm_models -> "glm"
+          name in siliconflow_models -> "siliconflow"
           name in openrouter_models -> "openrouter"
           else -> sp.getString(PROVIDER_KEY, "gemini") ?: "gemini"
       }
@@ -266,6 +324,8 @@ class Agents(ctx: Context) {
       "claude" -> "claude-sonnet-4-20250514"
       "deepseek" -> "deepseek-chat"
       "grok" -> "grok-beta"
+      "glm" -> "glm-4-flash"
+      "siliconflow" -> "Qwen/Qwen2.5-Coder-7B-Instruct"
       "openrouter" -> "qwen/qwen-2.5-coder-7b-instruct:free"
       else -> "gemini-2.5-pro"
     }

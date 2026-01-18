@@ -89,11 +89,13 @@ class AIPreferencesFragment(
             "claude" to "Anthropic Claude",
             "deepseek" to "DeepSeek",
             "grok" to "xAI Grok",
+            "glm" to "GLM (智谱AI)",
+            "siliconflow" to "SiliconFlow (硅基流动)",
             "openrouter" to "OpenRouter",
             "localllm" to "Local LLM"
         )
         
-        val allProviderIds = listOf("gemini", "openai", "claude", "deepseek", "grok", "openrouter", "localllm")
+        val allProviderIds = listOf("gemini", "openai", "claude", "deepseek", "grok", "glm", "siliconflow", "openrouter", "localllm")
         val providerNames = allProviderIds.map { providerMap[it] ?: it }
         
         val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, providerNames)
@@ -127,6 +129,8 @@ class AIPreferencesFragment(
             "claude" to "Anthropic Claude",
             "deepseek" to "DeepSeek",
             "grok" to "xAI Grok",
+            "glm" to "GLM (智谱AI)",
+            "siliconflow" to "SiliconFlow (硅基流动)",
             "openrouter" to "OpenRouter",
             "localllm" to "Local LLM"
         )
@@ -148,6 +152,8 @@ class AIPreferencesFragment(
             "claude" -> "Anthropic Claude"
             "deepseek" -> "DeepSeek"
             "grok" -> "xAI Grok"
+            "glm" -> "GLM (智谱AI)"
+            "siliconflow" -> "SiliconFlow (硅基流动)"
             "openrouter" -> "OpenRouter"
             "localllm" -> "Local LLM"
             else -> currentProvider.uppercase()

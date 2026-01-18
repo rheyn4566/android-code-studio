@@ -89,6 +89,26 @@ object ApiKey {
         return key.isNotBlank() && key.length > 20
     }
     
+    // GLM (Zhipu AI) API Key
+    fun getGLMApiKey(): String {
+        return prefManager.getString("ai_agent_glm_api_key", "")
+    }
+    
+    fun hasGLMKey(): Boolean {
+        val key = getGLMApiKey()
+        return key.isNotBlank() && key.length > 20
+    }
+    
+    // SiliconFlow API Key
+    fun getSiliconFlowApiKey(): String {
+        return prefManager.getString("ai_agent_siliconflow_api_key", "")
+    }
+    
+    fun hasSiliconFlowKey(): Boolean {
+        val key = getSiliconFlowApiKey()
+        return key.isNotBlank() && key.length > 20
+    }
+    
     // Legacy methods for backward compatibility
     @Deprecated("Use getGeminiApiKey() instead", ReplaceWith("getGeminiApiKey()"))
     fun getApiKey(): String {
@@ -104,6 +124,8 @@ object ApiKey {
         if (hasAnthropicKey()) providers.add("Anthropic")
         if (hasGrokKey()) providers.add("Grok")
         if (hasOpenRouterKey()) providers.add("OpenRouter")
+        if (hasGLMKey()) providers.add("GLM")
+        if (hasSiliconFlowKey()) providers.add("SiliconFlow")
         return providers
     }
     
@@ -115,13 +137,16 @@ object ApiKey {
             "deepseek" to getDeepseekApiKey(),
             "anthropic" to getAnthropicApiKey(),
             "grok" to getGrokApiKey(),
-            "openrouter" to getOpenRouterApiKey()
+            "openrouter" to getOpenRouterApiKey(),
+            "glm" to getGLMApiKey(),
+            "siliconflow" to getSiliconFlowApiKey()
         ).filterValues { it.isNotBlank() }
     }
     
     // Check if any API key is configured
     fun hasAnyApiKey(): Boolean {
         return hasGeminiKey() || hasOpenAIKey() || hasDeepseekKey() || 
-               hasAnthropicKey() || hasGrokKey() || hasOpenRouterKey()
+               hasAnthropicKey() || hasGrokKey() || hasOpenRouterKey() ||
+               hasGLMKey() || hasSiliconFlowKey()
     }
 }

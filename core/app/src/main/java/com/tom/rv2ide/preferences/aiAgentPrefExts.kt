@@ -52,6 +52,8 @@ private class AIAgentConfig(
   @IgnoredOnParcel private var anthropicApiKeyPref: AnthropicApiKey? = null
   @IgnoredOnParcel private var grokApiKeyPref: GrokApiKey? = null
   @IgnoredOnParcel private var openRouterApiKeyPref: OpenRouterApiKey? = null
+  @IgnoredOnParcel private var glmApiKeyPref: GLMApiKey? = null
+  @IgnoredOnParcel private var siliconFlowApiKeyPref: SiliconFlowApiKey? = null
 
   init {
     val aiAgentEnabled = AIAgentEnabled { isEnabled -> updateApiKeyPreferencesState(isEnabled) }
@@ -62,6 +64,8 @@ private class AIAgentConfig(
     anthropicApiKeyPref = AnthropicApiKey()
     grokApiKeyPref = GrokApiKey()
     openRouterApiKeyPref = OpenRouterApiKey()
+    glmApiKeyPref = GLMApiKey()
+    siliconFlowApiKeyPref = SiliconFlowApiKey()
 
     addPreference(aiAgentEnabled)
     addPreference(geminiApiKeyPref!!)
@@ -70,6 +74,8 @@ private class AIAgentConfig(
     addPreference(anthropicApiKeyPref!!)
     addPreference(grokApiKeyPref!!)
     addPreference(openRouterApiKeyPref!!)
+    addPreference(glmApiKeyPref!!)
+    addPreference(siliconFlowApiKeyPref!!)
   }
 
   private fun updateApiKeyPreferencesState(isEnabled: Boolean) {
@@ -79,6 +85,8 @@ private class AIAgentConfig(
     anthropicApiKeyPref?.setEnabled(isEnabled)
     grokApiKeyPref?.setEnabled(isEnabled)
     openRouterApiKeyPref?.setEnabled(isEnabled)
+    glmApiKeyPref?.setEnabled(isEnabled)
+    siliconFlowApiKeyPref?.setEnabled(isEnabled)
   }
 }
 
@@ -427,6 +435,114 @@ private class OpenRouterApiKey(
 
   private fun getSummaryText(): String {
     val apiKey = prefManager.getString("ai_agent_openrouter_api_key", "")
+    return if (apiKey.isBlank()) "Click to set API key" else "API Key: ${apiKey.take(8)}..."
+  }
+}
+
+@Parcelize
+private class GLMApiKey(
+    override val key: String = "ai_agent_glm_api_key",
+    override val title: Int = R.string.ai_agent_glm_api_key,
+) : BasePreference() {
+
+  @IgnoredOnParcel private var preference: Preference? = null
+
+  override fun onCreatePreference(context: Context): Preference {
+    preference =
+        androidx.preference.Preference(context).apply {
+          key = "ai_agent_glm_api_key"
+          title = context.getString(R.string.ai_agent_glm_api_key)
+          summary = getSummaryText()
+          isEnabled = prefManager.getBoolean("ai_agent_enabled", false)
+        }
+    return preference!!
+  }
+
+  override fun onPreferenceClick(preference: Preference): Boolean {
+    val context = preference.context
+
+    val editText = android.widget.EditText(context)
+    editText.setText(prefManager.getString("ai_agent_glm_api_key", ""))
+    editText.hint = "Enter your GLM (Zhipu AI) API key"
+
+    val dialog =
+        com.google.android.material.dialog
+            .MaterialAlertDialogBuilder(context)
+            .setTitle("GLM API Key (智谱AI)")
+            .setMessage("Get your API key from open.bigmodel.cn")
+            .setView(editText)
+            .setPositiveButton("Save") { _, _ ->
+              val apiKey = editText.text.toString().trim()
+              prefManager.putString("ai_agent_glm_api_key", apiKey)
+              preference.summary = getSummaryText()
+            }
+            .setNegativeButton("Cancel", null)
+            .create()
+
+    dialog.show()
+    return true
+  }
+
+  fun setEnabled(enabled: Boolean) {
+    preference?.isEnabled = enabled
+  }
+
+  private fun getSummaryText(): String {
+    val apiKey = prefManager.getString("ai_agent_glm_api_key", "")
+    return if (apiKey.isBlank()) "Click to set API key" else "API Key: ${apiKey.take(8)}..."
+  }
+}
+
+@Parcelize
+private class SiliconFlowApiKey(
+    override val key: String = "ai_agent_siliconflow_api_key",
+    override val title: Int = R.string.ai_agent_siliconflow_api_key,
+) : BasePreference() {
+
+  @IgnoredOnParcel private var preference: Preference? = null
+
+  override fun onCreatePreference(context: Context): Preference {
+    preference =
+        androidx.preference.Preference(context).apply {
+          key = "ai_agent_siliconflow_api_key"
+          title = context.getString(R.string.ai_agent_siliconflow_api_key)
+          summary = getSummaryText()
+          isEnabled = prefManager.getBoolean("ai_agent_enabled", false)
+        }
+    return preference!!
+  }
+
+  override fun onPreferenceClick(preference: Preference): Boolean {
+    val context = preference.context
+
+    val editText = android.widget.EditText(context)
+    editText.setText(prefManager.getString("ai_agent_siliconflow_api_key", ""))
+    editText.hint = "Enter your SiliconFlow API key"
+
+    val dialog =
+        com.google.android.material.dialog
+            .MaterialAlertDialogBuilder(context)
+            .setTitle("SiliconFlow API Key (硅基流动)")
+            .setMessage("Get your FREE API key from siliconflow.cn - Many free models available!")
+            .setView(editText)
+            .setPositiveButton("Save") { _, _ ->
+              val apiKey = editText.text.toString().trim()
+              prefManager.putString("ai_agent_siliconflow_api_key", apiKey)
+              preference.summary = getSummaryText()
+            }
+            .setNegativeButton("Cancel", null)
+            .create()
+
+    dialog.show()
+    return true
+  }
+
+  fun setEnabled(enabled: Boolean) {
+    preference?.isEnabled = enabled
+  }
+
+  private fun getSummaryText(): String {
+    val apiKey = prefManager.getString("ai_agent_siliconflow_api_key", "")
     return if (apiKey.isBlank()) "Click to set API key" else "API Key: ${apiKey.take(8)}..."
   }
 }

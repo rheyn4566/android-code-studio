@@ -91,6 +91,16 @@
   <string name="ai_agent_openrouter_api_key_summary">Enter your OpenRouter API key to access multiple AI models</string>
   <string name="ai_agent_openrouter_api_key_dialog_title">Enter OpenRouter API Key</string>
 
+  <!-- AI Agent GLM (Zhipu AI) -->
+  <string name="ai_agent_glm_api_key">GLM API Key (智谱AI)</string>
+  <string name="ai_agent_glm_api_key_summary">Enter your GLM API key from open.bigmodel.cn</string>
+  <string name="ai_agent_glm_api_key_dialog_title">Enter GLM API Key</string>
+
+  <!-- AI Agent SiliconFlow -->
+  <string name="ai_agent_siliconflow_api_key">SiliconFlow API Key (硅基流动)</string>
+  <string name="ai_agent_siliconflow_api_key_summary">FREE API with Qwen, DeepSeek, GLM and more!</string>
+  <string name="ai_agent_siliconflow_api_key_dialog_title">Enter SiliconFlow API Key</string>
+
   <string name="no_acs_title">ACS Components Missing</string>
   <string name="no_acs_summary">This application appears to be incomplete or unofficial, as it is missing the required ACS build system. For full functionality, please install the official Android Code Studio from a trusted source.</string>
 
